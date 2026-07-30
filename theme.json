@@ -1,0 +1,160 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": true,
+		"layout": {
+			"contentSize": "1200px",
+			"wideSize": "1280px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"palette": [
+				{ "slug": "primary", "color": "#0bb4aa", "name": "Primary" },
+				{ "slug": "secondary", "color": "#101010", "name": "Secondary" },
+				{ "slug": "header-footer", "color": "#101010", "name": "Header & Footer" },
+				{ "slug": "tertiary", "color": "#6C6C77", "name": "Tertiary" },
+				{ "slug": "lightgrey", "color": "#D9D9D9", "name": "LightGrey" },
+				{ "slug": "foreground", "color": "#000", "name": "Foreground" },
+				{ "slug": "background", "color": "#f9fafd", "name": "Background" },
+				{ "slug": "white", "color": "#ffffff", "name": "White" },
+				{ "slug": "light-background", "color": "#ffffff", "name": "Light Background" }
+			],
+			"gradients": [
+				{
+					"slug": "black-primary",
+					"name": "Secondary to Light",
+					"gradient": "linear-gradient(180deg, var(--wp--preset--color--secondary) 0%, var(--wp--preset--color--secondary) 73%, var(--wp--preset--color--background) 73%, var(--wp--preset--color--background) 100%)"
+				},
+				{
+					"slug": "black-secondary",
+					"name": "Black to Tertiary",
+					"gradient": "linear-gradient(135deg,rgba(0,0,0,1) 50%,var(--wp--preset--color--tertiary) 100%)"
+				}
+			]
+		},
+		"typography": {
+			"fontSizes": [
+				{ "slug": "x-small", "size": "14px", "name": "xSmall", "fluid": { "min": "14px", "max": "14px" } },
+				{ "slug": "small", "size": "16px", "name": "Small", "fluid": { "min": "14px", "max": "16px" } },
+				{ "slug": "medium", "size": "20px", "name": "Medium", "fluid": { "min": "16px", "max": "20px" } },
+				{ "slug": "large", "size": "24px", "name": "Large", "fluid": { "min": "20px", "max": "24px" } },
+				{ "slug": "x-large", "size": "50px", "name": "xLarge", "fluid": { "min": "30px", "max": "50px" } },
+				{ "slug": "max-36", "size": "36px", "name": "36px", "fluid": { "min": "24px", "max": "36px" } },
+				{ "slug": "max-48", "size": "48px", "name": "48px", "fluid": { "min": "26px", "max": "48px" } },
+				{ "slug": "max-60", "size": "60px", "name": "60px", "fluid": { "min": "30px", "max": "60px" } },
+				{ "slug": "max-72", "size": "72px", "name": "72px", "fluid": { "min": "38px", "max": "72px" } }
+			],
+			"fontFamilies": [
+				{ "slug": "sans-serif", "name": "Sans Serif", "fontFamily": "-apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif" },
+				{ "slug": "serif", "name": "Serif", "fontFamily": "serif" },
+				{ "slug": "monospace", "name": "Monospace", "fontFamily": "monospace" },
+				{ "slug": "archivo", "name": "Archivo", "fontFamily": "Archivo, sans-serif" },
+				{ "slug": "alegreya", "name": "Alegreya", "fontFamily": "Alegreya, serif" },
+				{ "slug": "bitter", "name": "Bitter", "fontFamily": "Bitter, sans-serif" },
+				{ "slug": "crimson-pro", "name": "Crimson Pro", "fontFamily": "Crimson Pro, serif" },
+				{ "slug": "dm-sans", "name": "DM Sans", "fontFamily": "DM Sans, sans-serif" },
+				{ "slug": "epilogue", "name": "Epilogue", "fontFamily": "Epilogue, sans-serif" },
+				{ "slug": "figtree", "name": "Figtree", "fontFamily": "Figtree, sans-serif" },
+				{ "slug": "ibm-plex-sans", "name": "IBM Plex Sans", "fontFamily": "IBM Plex Sans, sans-serif" },
+				{ "slug": "ibm-plex-mono", "name": "IBM Plex Mono", "fontFamily": "IBM Plex Mono, monospace" },
+				{ "slug": "inter", "name": "Inter", "fontFamily": "Inter, sans-serif" },
+				{ "slug": "josefin-sans", "name": "Josefin Sans", "fontFamily": "Josefin Sans, sans-serif" },
+				{ "slug": "jost", "name": "Jost", "fontFamily": "Jost, sans-serif" },
+				{ "slug": "lexend", "name": "Lexend", "fontFamily": "Lexend, sans-serif" },
+				{ "slug": "libre-baskerville", "name": "Libre Baskerville", "fontFamily": "'Libre Baskerville', serif" },
+				{ "slug": "libre-franklin", "name": "Libre Franklin", "fontFamily": "'Libre Franklin', sans-serif" },
+				{ "slug": "lora", "name": "Lora", "fontFamily": "Lora, serif" },
+				{ "slug": "manrope", "name": "Manrope", "fontFamily": "Manrope, sans-serif" },
+				{ "slug": "merriweather", "name": "Merriweather", "fontFamily": "Merriweather, serif" },
+				{ "slug": "montserrat", "name": "Montserrat", "fontFamily": "Montserrat, sans-serif" },
+				{ "slug": "mulish", "name": "Mulish", "fontFamily": "Mulish, sans-serif" },
+				{ "slug": "nunito", "name": "Nunito", "fontFamily": "Nunito, sans-serif" },
+				{ "slug": "open-sans", "name": "Open Sans", "fontFamily": "Open Sans, sans-serif" },
+				{ "slug": "oswald", "name": "Oswald", "fontFamily": "Oswald, sans-serif" },
+				{ "slug": "outfit", "name": "Outfit", "fontFamily": "Outfit, sans-serif" },
+				{ "slug": "playfair-display", "name": "Playfair Display", "fontFamily": "Playfair Display, serif" },
+				{ "slug": "poppins", "name": "Poppins", "fontFamily": "Poppins, sans-serif" },
+				{ "slug": "quicksand", "name": "Quicksand", "fontFamily": "Quicksand, sans-serif" },
+				{ "slug": "raleway", "name": "Raleway", "fontFamily": "Raleway, sans-serif" },
+				{ "slug": "roboto", "name": "Roboto", "fontFamily": "Roboto, sans-serif" },
+				{ "slug": "rubik", "name": "Rubik", "fontFamily": "Rubik, sans-serif" },
+				{ "slug": "source-sans-pro", "name": "Source Sans Pro", "fontFamily": "Source Sans Pro, sans-serif" },
+				{ "slug": "source-serif-pro", "name": "Source Serif Pro", "fontFamily": "Source Serif Pro, sans-serif" },
+				{ "slug": "space-grotesk", "name": "Space Grotesk", "fontFamily": "Space Grotesk, sans-serif" },
+				{ "slug": "urbanist", "name": "Urbanist", "fontFamily": "Urbanist, sans-serif" },
+				{ "slug": "work-sans", "name": "Work Sans", "fontFamily": "Work Sans, sans-serif" },
+				{ "slug": "yeseva-one", "name": "Yeseva One", "fontFamily": "Yeseva One, sans-serif" }
+			]
+		},
+		"spacing": {
+			"units": [ "px", "em", "rem", "vh", "vw", "%" ],
+			"padding": true,
+			"margin": true,
+			"blockGap": true,
+			"spacingSizes": [
+				{ "slug": "x-small", "size": "20px", "name": "xSmall" },
+				{ "slug": "small", "size": "40px", "name": "Small" },
+				{ "slug": "medium", "size": "60px", "name": "Medium" },
+				{ "slug": "large", "size": "80px", "name": "Large" },
+				{ "slug": "x-large", "size": "100px", "name": "xLarge" }
+			]
+		},
+		"custom": {
+			"spacing": {
+				"outer": "clamp(1.5rem, 5vw, 4.5rem)"
+			},
+			"font-weight": {
+				"regular": "400",
+				"medium": "500",
+				"bold": "700"
+			},
+			"line-height": {
+				"body": "1.6"
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--background)",
+			"text": "var(--wp--preset--color--foreground)"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--inter)",
+			"fontSize": "var(--wp--preset--font-size--small)",
+			"lineHeight": "var(--wp--custom--line-height--body)"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--primary)"
+				}
+			},
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--montserrat)",
+					"fontWeight": "var(--wp--custom--font-weight--bold)"
+				}
+			}
+		}
+	},
+	"customTemplates": [
+		{ "name": "blank", "title": "Blank", "postTypes": [ "page", "post" ] },
+		{ "name": "blog-sidebar", "title": "Blog with Sidebar", "postTypes": [ "page" ] },
+		{ "name": "homepage-free", "title": "Homepage", "postTypes": [ "page" ] },
+		{ "name": "no-title", "title": "No Title", "postTypes": [ "page" ] },
+		{ "name": "page-sidebar", "title": "Page with Sidebar", "postTypes": [ "page" ] },
+		{ "name": "page-with-header-image", "title": "Page with Header", "postTypes": [ "page" ] },
+		{ "name": "single-full", "title": "Full Width", "postTypes": [ "post" ] }
+	],
+	"templateParts": [
+		{ "name": "header", "title": "Header", "area": "header" },
+		{ "name": "header-transparent", "title": "Header (Transparent)", "area": "header" },
+		{ "name": "header-posts", "title": "Header (Posts)", "area": "header" },
+		{ "name": "footer", "title": "Footer", "area": "footer" },
+		{ "name": "footer-call-to-action", "title": "Footer (Call to Action)", "area": "footer" },
+		{ "name": "sidebar", "title": "Sidebar", "area": "uncategorized" },
+		{ "name": "comments", "title": "Comments", "area": "uncategorized" }
+	]
+}
