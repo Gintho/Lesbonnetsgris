@@ -2,8 +2,8 @@
 /**
  * Plugin Name: LBG - Diagnostic Chronopost (temporaire)
  * Description: Expose en lecture seule, via jeton secret, les passages du plugin Chronopost
- * lies a la validation du point relais. Lecture de fichiers uniquement, aucune ecriture.
- * A retirer une fois le diagnostic termine.
+ * lies a la validation du point relais, ou le contenu complet d'un fichier precis du plugin.
+ * Lecture de fichiers uniquement, aucune ecriture. A retirer une fois le diagnostic termine.
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -24,6 +24,24 @@ add_action( 'rest_api_init', function () {
 				return array( 'error' => 'plugin dir not found', 'dir' => $dir );
 			}
 
+			$file_param = (string) $request->get_param( 'file' );
+			if ( '' !== $file_param ) {
+				// Restreint strictement au dossier du plugin chronopost, sans traversee de chemin.
+				$relative = ltrim( str_replace( '\\', '/', $file_param ), '/' );
+				if ( false !== strpos( $relative, '..' ) || 'php' !== strtolower( pathinfo( $relative, PATHINFO_EXTENSION ) ) ) {
+					return new WP_Error( 'bad_path', 'invalid file path', array( 'status' => 400 ) );
+				}
+				$real_dir  = realpath( $dir );
+				$full_path = realpath( $dir . '/' . $relative );
+				if ( ! $full_path || 0 !== strpos( $full_path, $real_dir . '/' ) ) {
+					return array( 'error' => 'file not found or outside plugin dir', 'requested' => $relative );
+				}
+				return array(
+					'file'    => $relative,
+					'content' => file_get_contents( $full_path ),
+				);
+			}
+
 			$patterns = array(
 				'point de retrait', 'point relais', 'relais', 'relay', 'pickup',
 				'woocommerce_after_checkout_validation',
@@ -38,13 +56,13 @@ add_action( 'rest_api_init', function () {
 				if ( 'php' !== strtolower( $file->getExtension() ) ) {
 					continue;
 				}
-				$relative = str_replace( $dir . '/', '', $file->getPathname() );
-				$lines    = file( $file->getPathname() );
+				$rel   = str_replace( $dir . '/', '', $file->getPathname() );
+				$lines = file( $file->getPathname() );
 				foreach ( $lines as $i => $line ) {
 					foreach ( $patterns as $p ) {
 						if ( false !== stripos( $line, $p ) ) {
 							$matches[] = array(
-								'file'    => $relative,
+								'file'    => $rel,
 								'line_no' => $i + 1,
 								'line'    => trim( $line ),
 							);
